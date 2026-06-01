@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Award, AlertTriangle, Printer, Search, GraduationCap, X, CheckCircle, RefreshCw, Smartphone, User, FileText, UserCheck, Check, HelpCircle, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Award, AlertTriangle, Printer, Search, GraduationCap, X, CheckCircle, RefreshCw, Smartphone, User, FileText, UserCheck, Check, HelpCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Student } from '../types';
 import { STUDENTS_DATA } from '../data';
@@ -17,7 +17,6 @@ export default function CekKelulusan({ bypassCountdown }: CekKelulusanProps) {
   const [result, setResult] = useState<Student | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [notFoundQuery, setNotFoundQuery] = useState('');
-  const [showSecurityGuide, setShowSecurityGuide] = useState(true);
 
   const targetDate = new Date('2026-06-02T10:00:00+07:00');
   const [isUnlocked, setIsUnlocked] = useState(bypassCountdown);
@@ -280,107 +279,6 @@ export default function CekKelulusan({ bypassCountdown }: CekKelulusanProps) {
 
 
             </motion.div>
-
-            {/* Google Safe Browsing / Vercel Red Screen Warning Solution Guide */}
-            {!result && !isLoading && (
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="max-w-xl mx-auto p-5 sm:p-6 rounded-3xl bg-amber-50/70 dark:bg-slate-900/50 border border-amber-200/60 dark:border-slate-800/85 backdrop-blur-xl shadow-xl space-y-4 print:hidden"
-              >
-                <div className="flex items-center justify-between border-b border-amber-200/40 dark:border-slate-800/60 pb-3">
-                  <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-sans">
-                    <ShieldAlert className="w-5 h-5 shrink-0" />
-                    <span className="text-[10px] sm:text-xs font-black tracking-wider uppercase font-mono">
-                      Solusi Mengatasi Layar Merah (Safe Browsing)
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => setShowSecurityGuide(!showSecurityGuide)}
-                    className="text-xs font-bold text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 font-sans cursor-pointer underline flex items-center gap-1"
-                  >
-                    {showSecurityGuide ? "Sembunyikan" : "Tampilkan Panduan"}
-                  </button>
-                </div>
-
-                <AnimatePresence>
-                  {showSecurityGuide && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden space-y-3.5 text-xs text-slate-600 dark:text-slate-300 font-sans leading-relaxed"
-                    >
-                      <p className="bg-white/80 dark:bg-slate-950/50 p-3 rounded-xl border border-amber-500/10 font-medium">
-                        🚨 <strong className="text-amber-800 dark:text-amber-400">PENTING BAGI SEKOLAH / PENGEMBANG:</strong> Google secara otomatis menandai subdomain gratisan <code className="font-mono text-[10px] bg-gray-100 dark:bg-slate-900 px-1 py-0.5 rounded text-amber-700">.vercel.app</code> sebagai <span className="underline italic">"Dangerous Site"</span> karena mendeteksi formulir pencarian nomor identitas (NISN) yang sering salah diidentifikasi sebagai formulir pancingan akun (phishing). Situs ini <strong className="text-orange-600 dark:text-orange-400">100% aman dan resmi</strong>, bebas dari pencurian kata sandi maupun data pembayaran.
-                      </p>
-
-                      <div className="space-y-4">
-                        {/* Option 1: For Parents/Visitors */}
-                        <div className="bg-amber-100/10 dark:bg-slate-950/20 p-3.5 rounded-2xl border border-amber-500/10">
-                          <span className="block font-bold text-slate-800 dark:text-white uppercase tracking-wide text-[11px] mb-1 font-mono">
-                            👨‍👩‍👧‍👦 UNTUK WALI MURID & PENGUNJUNG:
-                          </span>
-                          <span className="block text-slate-600 dark:text-slate-350">
-                            Jika Anda melihat layar merah bertuliskan <strong>"Dangerous site" / "Situs berbahaya"</strong> pada peramban Chrome:
-                          </span>
-                          <ol className="list-decimal pl-4.5 mt-2 space-y-1">
-                            <li>Klik tombol <strong className="bg-white dark:bg-slate-950 px-1.5 py-0.5 rounded border border-gray-250 dark:border-slate-800 text-slate-800 dark:text-white">"Details" / "Detail"</strong> di bagian kiri bawah halaman merah tersebut.</li>
-                            <li>Klik tautan <strong className="text-orange-600 dark:text-orange-400 underline cursor-pointer">"visit this unsafe site" / "kunjungi situs yang tidak aman ini"</strong> untuk melanjutkan.</li>
-                            <li>Situs akan terbuka dengan normal, aman, dan data kelulusan murid siap diakses tanpa risiko apa pun.</li>
-                          </ol>
-                        </div>
-
-                        {/* Option 2: For Administrators/Developers */}
-                        <div className="bg-white/40 dark:bg-slate-950/10 p-3.5 rounded-2xl border border-gray-200/50 dark:border-slate-800/50">
-                          <span className="block font-bold text-slate-800 dark:text-white uppercase tracking-wide text-[11px] mb-1 font-mono">
-                            School Admin UNTUK ADMIN SEKOLAH & PENDIDIK (HAPUS PERMANEN):
-                          </span>
-                          <p className="mb-2">
-                            Untuk menghapus layar merah secara permanen, lakukan 2 alternatif berikut:
-                          </p>
-                          <div className="space-y-2">
-                            <div className="p-2.5 rounded-xl bg-orange-500/5 border border-orange-500/10">
-                              <span className="block font-bold text-orange-600 dark:text-orange-400">1. Hubungkan Custom Domain Resmi (Sangat Direkomendasikan):</span>
-                              <span className="block text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                                Belilah domain sekolah resmi (<strong className="font-mono">.sch.id</strong> atau <strong className="font-mono">.id</strong>) lalu hubungkan ke Vercel Settings. Google mendeteksi otomatis kepemilikan domain institusi tepercaya, sehingga layar merah tersebut akan hilang secara otomatis tanpa proses banding yang rumit.
-                              </span>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-orange-500/5 border border-orange-500/10">
-                              <span className="block font-bold text-orange-600 dark:text-orange-400">2. Laporkan Salah Deteksi ke Google (Banding Tanpa Domain):</span>
-                              <span className="block text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                                Kirimkan pengaduan langsung ke tim Google Safe Browsing untuk mendaftarkan situs vercel Anda sebagai aman (False Positive). Google biasanya akan meninjau dan membuka blokir permanen dalam waktu 1-4 jam.
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Action buttons row */}
-                      <div className="flex flex-wrap gap-2.5 pt-1.5 justify-end">
-                        <a
-                          href="https://vercel.com/docs/projects/domains"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-3.5 py-2 font-bold text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-850 dark:hover:bg-slate-800 dark:text-slate-200 rounded-xl transition-all cursor-pointer flex items-center gap-1 border border-gray-200 dark:border-slate-800"
-                        >
-                          Atur Domain di Vercel
-                        </a>
-                        <a
-                          href="https://safebrowsing.google.com/safebrowsing/report_error/?hl=id"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2 font-bold text-[11px] bg-orange-500 hover:bg-orange-600 text-white rounded-xl transition-all shadow-md shadow-orange-500/15 cursor-pointer flex items-center gap-1.5"
-                        >
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          Ajukan Banding ke Google
-                        </a>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            )}
 
             {/* Simulated Multi-stage Loading Skeleton Container */}
             <AnimatePresence>
