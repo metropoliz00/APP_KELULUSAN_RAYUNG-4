@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Pengumuman Kelulusan UPT SD Negeri Rayung 4",
+  "description": "Landing Page Pengumuman Kelulusan Tahun Ajaran 2025/2026 UPT SD Negeri Rayung 4, Kabupaten Tuban",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

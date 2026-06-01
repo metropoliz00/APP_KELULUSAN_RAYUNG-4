@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Custom CSS micro-effects & optimizations */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimized printing styles for Graduation Certificate */
+@media print {
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Completely hide all structural navigation, background graphics, timers, messages, and footer */
+  #main-navbar,
+  #hero,
+  #pesan-sekolah,
+  #scroll-to-top-btn,
+  #simulate-time-btn,
+  #theme-toggle-btn,
+  #nisn-input,
+  #submit-check-btn,
+  footer,
+  nav,
+  button,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Reset outer container boundaries, backgrounds, and margins for the certificate card */
+  #cek-kelulusan {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #results-display-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #results-display-area > div {
+    border: 6px double #1e293b !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 2.5rem !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+  }
+}
+
